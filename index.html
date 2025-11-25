@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>WB KG Price Checker</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            padding: 40px;
+            background: #f5f5f5;
+        }
+        .box {
+            background: white;
+            padding: 25px;
+            width: 350px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #ddd;
+        }
+        input {
+            width: 95%;
+            padding: 10px;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+        button {
+            width: 100%;
+            background: #6A5ACD;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        #result {
+            margin-top: 20px;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+    <h3>Wildberries KG Баа текшерүү</h3>
+
+    <input id="nm" placeholder="Артикул жаз" />
+
+    <button onclick="getPrice()">Издөө</button>
+</div>
+
+<div id="result"></div>
+
+<script>
+async function getPrice() {
+    const nm = document.getElementById("nm").value;
+    const result = document.getElementById("result");
+
+    if (!nm) {
+        result.innerHTML = "<b>Артикул жазыңыз</b>";
+        return;
+    }
+
+    result.innerHTML = "Жүктөлүүдө...";
+
+    try {
+        // Сенин Node.js API’иң
+        const res = await fetch(`http://localhost:3000/wb-price?nm=${nm}`);
+        const data = await res.json();
+
+        if (data.error) {
+            result.innerHTML = `<b>Ката:</b> ${data.error}`;
+        } else {
+            result.innerHTML = `
+                <b>Аты:</b> ${data.name}<br>
+                <b>Баа:</b> ${data.price} сом
+            `;
+        }
+    } catch (e) {
+        result.innerHTML = "Серверге байланыша албай жатам 😢";
+    }
+}
+</script>
+
+</body>
+</html>
